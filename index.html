@@ -79,26 +79,27 @@
 
         <div class="grp" id="rail-robotics">Robotics</div>
         <ul aria-labelledby="rail-robotics">
-          <li><a href="#pushback"><i>04</i> VEX Push Back</a></li>
-          <li><a href="#highstakes"><i>05</i> VEX High Stakes</a></li>
+          <li><a href="#harp"><i>04</i> HARP Social Interaction</a></li>
+          <li><a href="#pushback"><i>05</i> VEX Push Back</a></li>
+          <li><a href="#highstakes"><i>06</i> VEX High Stakes</a></li>
         </ul>
 
         <div class="grp" id="rail-education">Education</div>
         <ul aria-labelledby="rail-education">
-          <li><a href="#quizlet"><i>06</i> Improved Quizlet</a></li>
-          <li><a href="#boost"><i>07</i> Boost Robotics</a></li>
+          <li><a href="#quizlet"><i>07</i> Improved Quizlet</a></li>
+          <li><a href="#boost"><i>08</i> Boost Robotics</a></li>
         </ul>
 
         <div class="grp" id="rail-utilities">Utilities</div>
         <ul aria-labelledby="rail-utilities">
-          <li><a href="#notes"><i>08</i> iNotes</a></li>
-          <li><a href="#ytdl"><i>09</i> YouTube Downloader</a></li>
+          <li><a href="#notes"><i>09</i> iNotes</a></li>
+          <li><a href="#ytdl"><i>10</i> YouTube Downloader</a></li>
         </ul>
 
         <div class="grp" id="rail-games">Games</div>
         <ul aria-labelledby="rail-games">
-          <li><a href="#flip"><i>10</i> Memory Flip</a></li>
-          <li><a href="#clicker"><i>11</i> Candy Clicker</a></li>
+          <li><a href="#flip"><i>11</i> Memory Flip</a></li>
+          <li><a href="#clicker"><i>12</i> Candy Clicker</a></li>
         </ul>
       </nav>
 
@@ -167,8 +168,9 @@
                 beat, and detects the notes with machine learning models.</p>
             </div>
             <div class="rec-media">
-              <div class="vp" role="img" aria-label="Music Toolkit's help output, listing its commands">
-                <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>~/music-toolkit</em></div>
+              <a class="vp" href="https://github.com/zayndamji/music-toolkit" target="_blank" rel="noopener"
+                aria-label="Music Toolkit's help output, listing its commands">
+                <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>https://github.com/zayndamji/music-toolkit</em></div>
                 <div class="term" aria-hidden="true">
                   <span class="ln"><i>$</i> musictoolkit --help</span>
                   <span class="ln">usage: musictoolkit [-h] [--version] &lt;command&gt; ...</span>
@@ -197,7 +199,7 @@
                   <span class="ln">    <b>ending-grid</b>        Slow a section&#x27;s grid into its last chord: tracked beats while they hold, then geometric beats to each anchor</span>
                   <span class="ln">    <b>head-beats</b>         Beat grids for the in-head and out-head around a solo, from the record&#x27;s tracked beat</span>
                 </div>
-              </div>
+              </a>
             </div>
             <div class="rec-foot">
               <div class="spec">
@@ -257,6 +259,43 @@
 
       <section class="sec" id="s-robotics" aria-labelledby="sec-robotics">
         <h2 id="sec-robotics">Robotics</h2>
+
+        <article class="rec" id="harp">
+          <div class="rec-grid">
+            <div class="rec-head">
+              <div class="path m">~/ <a href="https://harplab.io/" target="_blank" rel="noopener">harplab.io</a></div>
+              <h3>HARP Social Interaction</h3>
+              <p>Code that teaches a Unitree G1 humanoid robot to find people, walk up to them, and talk with them. It
+                combines path-planning algorithms with machine learning models. Built with my team at the Stanford
+                Robotics Club.</p>
+            </div>
+            <div class="rec-media">
+              <a class="vp" href="https://github.com/Humanoid-Athletic-Robotics-Project-HARP/social-interaction" target="_blank"
+                rel="noopener">
+                <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>https://github.com/…/social-interaction</em></div>
+                <img width="1600" height="900" loading="lazy" decoding="async" src="screenshots/harp.webp"
+                  alt="A simulated Unitree G1 robot walking through a test course of walls, pillars, a pole and a table">
+              </a>
+            </div>
+            <div class="rec-foot">
+              <div class="spec">
+                <div><span class="k">Dates</span><span class="v">Oct 2026 – Present</span></div>
+                <div><span class="k">Stack</span><span class="v">Python · ROS 2 · Nav2 · MuJoCo · Docker</span></div>
+              </div>
+              <div class="acts">
+                <a class="btn" href="https://github.com/Humanoid-Athletic-Robotics-Project-HARP/social-interaction"
+                  target="_blank" rel="noopener">
+                  <svg width="13" height="13" aria-hidden="true">
+                    <use href="#i-github" />
+                  </svg> source</a>
+                <a class="btn" href="https://harplab.io/" target="_blank" rel="noopener">team site
+                  <svg width="13" height="13" aria-hidden="true">
+                    <use href="#i-out" />
+                  </svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <div class="rec-pair">
           <article class="rec" id="pushback">
@@ -420,11 +459,11 @@
                 temporary cache of video and audio.</p>
             </div>
             <div class="rec-media">
-              <div class="vp">
-                <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>localhost:9356</em></div>
+              <a class="vp" href="https://github.com/zayndamji/youtube-downloader" target="_blank" rel="noopener">
+                <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>https://github.com/zayndamji/youtube-downloader</em></div>
                 <img width="960" height="540" loading="lazy" decoding="async" src="screenshots/ytdl.webp"
                   alt="The YouTube Downloader interface with format, video and audio quality selectors">
-              </div>
+              </a>
             </div>
             <div class="rec-foot">
               <div class="spec">

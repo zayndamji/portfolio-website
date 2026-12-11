@@ -499,7 +499,7 @@ main:focus {
 
 /* Two image-less records side by side on wide screens */
 
-.rec-pair>.rec:first-child {
+.sec>h2+.rec-pair>.rec:first-child {
   padding-top: 0;
 }
 
@@ -533,9 +533,13 @@ main:focus {
   .rec-pair>.rec {
     display: flex;
     flex-direction: column;
-    padding-top: 0;
     padding-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
     border-bottom: 0;
+  }
+
+  /* Side by side, both records in the pair start at the top of the section when it opens with them. */
+  .sec>h2+.rec-pair>.rec {
+    padding-top: 0;
   }
 
   .rec-pair>.rec:first-child {
