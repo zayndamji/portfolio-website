@@ -34,21 +34,28 @@ function highlightRailOnScroll() {
 
     const line = window.innerHeight * 0.4;
     const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    let current = records[0].id;
+    let current = records[0];
 
     if (atEnd) {
-      current = records[records.length - 1].id;
+      current = records[records.length - 1];
     } else {
       for (const record of records) {
-        if (record.getBoundingClientRect().top <= line) current = record.id;
+        if (record.getBoundingClientRect().top <= line) current = record;
       }
     }
 
-    if (current === marked) return;
-    marked = current;
+    // Records laid out side by side share a top edge; mark the whole row.
+    const rowTop = current.getBoundingClientRect().top;
+    const row = records.filter(record => Math.abs(record.getBoundingClientRect().top - rowTop) < 1);
+    const key = row.map(record => record.id).join(' ');
+
+    if (key === marked) return;
+    marked = key;
+
+    const activeLinks = new Set(row.map(record => linkFor.get(record.id)));
 
     for (const link of links) {
-      const active = link === linkFor.get(current);
+      const active = activeLinks.has(link);
       link.classList.toggle('active', active);
       if (active) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
