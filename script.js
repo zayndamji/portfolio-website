@@ -24,6 +24,7 @@ function highlightRailOnScroll() {
   const links = [...document.querySelectorAll('.idx a[href^="#"]')];
   const linkFor = new Map(links.map(link => [link.hash.slice(1), link]));
   const records = [...document.querySelectorAll('.rec[id]')];
+  const rail = document.querySelector('.rail');
   if (!records.length) return;
 
   let marked;
@@ -47,7 +48,7 @@ function highlightRailOnScroll() {
     // Records laid out side by side share a top edge; mark the whole row.
     const rowTop = current.getBoundingClientRect().top;
     const row = records.filter(record => Math.abs(record.getBoundingClientRect().top - rowTop) < 1);
-    const key = row.map(record => record.id).join(' ');
+    const key = row.map(record => record.id).join(' ') + (atEnd ? ' end' : '');
 
     if (key === marked) return;
     marked = key;
@@ -60,6 +61,36 @@ function highlightRailOnScroll() {
       if (active) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
+
+    revealInRail([...activeLinks].filter(Boolean), atEnd, current === records[0]);
+  }
+
+  // When the rail is shorter than its contents, scroll it so the marked links stay in view.
+  // The rail's ends follow the page's: the name shows at the top, the social links at the bottom.
+  function revealInRail(marks, atEnd, atStart) {
+    if (!rail || rail.scrollHeight <= rail.clientHeight) return;
+
+    const behavior = reduceMotion ? 'auto' : 'smooth';
+
+    if (atEnd || atStart) {
+      rail.scrollTo({ top: atEnd ? rail.scrollHeight : 0, behavior });
+      return;
+    }
+
+    if (!marks.length) return;
+
+    const railTop = rail.getBoundingClientRect().top;
+    const boxes = marks.map(link => link.getBoundingClientRect());
+    const top = Math.min(...boxes.map(box => box.top)) - railTop;
+    const bottom = Math.max(...boxes.map(box => box.bottom)) - railTop;
+    const margin = 48;
+
+    if (top >= margin && bottom <= rail.clientHeight - margin) return;
+
+    rail.scrollTo({
+      top: rail.scrollTop + (top + bottom) / 2 - rail.clientHeight / 2,
+      behavior,
+    });
   }
 
   function schedule() {

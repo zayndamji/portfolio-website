@@ -231,6 +231,39 @@ main:focus {
     padding-block: 2.25rem 2rem;
     overflow-y: auto;
     overscroll-behavior: contain;
+    /* The rail reaches into the column gap so its scrollbar sits clear of the text and rules,
+       while its contents keep the rail's width. */
+    margin-right: -1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .rail>* {
+    max-width: var(--rail);
+  }
+
+  /* The rail's scrollbar stays hidden until the rail is hovered or focused. */
+  .rail:hover,
+  .rail:focus-within {
+    scrollbar-color: var(--rule-hi) transparent;
+  }
+
+  .rail::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .rail::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .rail::-webkit-scrollbar-thumb {
+    background: transparent;
+    border: 0;
+  }
+
+  .rail:hover::-webkit-scrollbar-thumb,
+  .rail:focus-within::-webkit-scrollbar-thumb {
+    background: var(--rule-hi);
   }
 }
 
