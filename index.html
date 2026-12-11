@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zayn Damji</title>
   <meta name="description"
-    content="Zayn Damji. Stanford '30, B.S. CS + EE. I build web apps, developer tools, and software for robotics.">
+    content="Zayn Damji. Stanford '30, B.S. CS + EE. I build web apps, music tools, and software for robotics.">
   <link rel="canonical" href="https://zayndamji.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zayn Damji">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://zayndamji.dev/">
   <meta property="og:title" content="Zayn Damji">
   <meta property="og:description"
-    content="Stanford '30, B.S. CS + EE. I build web apps, developer tools, and software for robotics.">
+    content="Stanford '30, B.S. CS + EE. I build web apps, music tools, and software for robotics.">
   <meta property="og:image" content="https://zayndamji.dev/og.png">
   <meta property="og:image:secure_url" content="https://zayndamji.dev/og.png">
   <meta property="og:image:type" content="image/png">
@@ -24,14 +24,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Zayn Damji">
   <meta name="twitter:description"
-    content="Stanford '30, B.S. CS + EE. I build web apps, developer tools, and software for robotics.">
+    content="Stanford '30, B.S. CS + EE. I build web apps, music tools, and software for robotics.">
   <meta name="twitter:image" content="https://zayndamji.dev/og.png">
   <meta name="twitter:image:alt" content="Zayn Damji, Stanford '30, B.S. CS + EE, beside a screenshot of zayndamji.dev">
   <meta name="theme-color" content="#08090b">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="screenshots/strata.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="screenshots/jazzstand.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -72,31 +72,33 @@
       <nav class="idx" aria-label="Projects">
         <div class="grp" id="rail-featured">Featured</div>
         <ul aria-labelledby="rail-featured">
-          <li><a href="#strata"><i>01</i> Strata</a></li>
+          <li><a href="#jazzstand"><i>01</i> Jazz Stand</a></li>
+          <li><a href="#musictoolkit"><i>02</i> Music Toolkit</a></li>
+          <li><a href="#strata"><i>03</i> Strata</a></li>
         </ul>
 
         <div class="grp" id="rail-robotics">Robotics</div>
         <ul aria-labelledby="rail-robotics">
-          <li><a href="#pushback"><i>02</i> VEX Push Back</a></li>
-          <li><a href="#highstakes"><i>03</i> VEX High Stakes</a></li>
+          <li><a href="#pushback"><i>04</i> VEX Push Back</a></li>
+          <li><a href="#highstakes"><i>05</i> VEX High Stakes</a></li>
         </ul>
 
-        <div class="grp" id="rail-projects">Projects</div>
-        <ul aria-labelledby="rail-projects">
-          <li><a href="#quizlet"><i>04</i> Improved Quizlet</a></li>
-          <li><a href="#boost"><i>05</i> Boost Robotics</a></li>
+        <div class="grp" id="rail-education">Education</div>
+        <ul aria-labelledby="rail-education">
+          <li><a href="#quizlet"><i>06</i> Improved Quizlet</a></li>
+          <li><a href="#boost"><i>07</i> Boost Robotics</a></li>
         </ul>
 
-        <div class="grp" id="rail-tools">Tools</div>
-        <ul aria-labelledby="rail-tools">
-          <li><a href="#notes"><i>06</i> iNotes</a></li>
-          <li><a href="#ytdl"><i>07</i> YouTube Downloader</a></li>
+        <div class="grp" id="rail-utilities">Utilities</div>
+        <ul aria-labelledby="rail-utilities">
+          <li><a href="#notes"><i>08</i> iNotes</a></li>
+          <li><a href="#ytdl"><i>09</i> YouTube Downloader</a></li>
         </ul>
 
         <div class="grp" id="rail-games">Games</div>
         <ul aria-labelledby="rail-games">
-          <li><a href="#flip"><i>08</i> Memory Flip</a></li>
-          <li><a href="#clicker"><i>09</i> Candy Clicker</a></li>
+          <li><a href="#flip"><i>10</i> Memory Flip</a></li>
+          <li><a href="#clicker"><i>11</i> Candy Clicker</a></li>
         </ul>
       </nav>
 
@@ -119,7 +121,100 @@
       <section class="sec" id="s-featured" aria-labelledby="sec-featured">
         <h2 id="sec-featured">Featured</h2>
 
-        <article class="rec featured" id="strata">
+        <article class="rec" id="jazzstand">
+          <div class="rec-grid">
+            <div class="rec-head">
+              <div class="path m">~/ <a href="https://jazzstand.vercel.app/" target="_blank"
+                  rel="noopener">jazzstand.vercel.app</a></div>
+              <h3>Jazz Stand</h3>
+              <p>Practice jazz tunes in the browser with a computer-generated band on bass, piano, and drums. Change the
+                tempo, style, and mix as you play, or play along with transcribed solos.</p>
+            </div>
+            <div class="rec-media">
+              <a class="vp" href="https://jazzstand.vercel.app/" target="_blank" rel="noopener">
+                <div class="vp-bar"><span
+                    class="lights"><i></i><i></i><i></i></span><em>https://jazzstand.vercel.app</em></div>
+                <img width="1600" height="900" loading="eager" fetchpriority="high" decoding="async"
+                  src="screenshots/jazzstand.webp"
+                  alt="Jazz Stand showing the chord chart for Autumn Leaves above its player bar">
+              </a>
+            </div>
+            <div class="rec-foot">
+              <div class="spec">
+                <div><span class="k">Dates</span><span class="v">Nov 2026 – Present</span></div>
+                <div><span class="k">Stack</span><span class="v">React · TypeScript · Vite · Tone.js</span></div>
+              </div>
+              <div class="acts">
+                <a class="btn primary" href="https://jazzstand.vercel.app/" target="_blank" rel="noopener">open app
+                  <svg width="13" height="13" aria-hidden="true">
+                    <use href="#i-out" />
+                  </svg></a>
+                <a class="btn" href="https://github.com/zayndamji/jazz-stand" target="_blank" rel="noopener">
+                  <svg width="13" height="13" aria-hidden="true">
+                    <use href="#i-github" />
+                  </svg> source</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rec" id="musictoolkit">
+          <div class="rec-grid">
+            <div class="rec-head">
+              <div class="path m">~/ music-toolkit</div>
+              <h3>Music Toolkit</h3>
+              <p>A Python CLI that helps transcribe solos from audio recordings. It separates the instruments, finds the
+                beat, and detects the notes with machine learning models.</p>
+            </div>
+            <div class="rec-media">
+              <div class="vp" role="img" aria-label="Music Toolkit's help output, listing its commands">
+                <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>~/music-toolkit</em></div>
+                <div class="term" aria-hidden="true">
+                  <span class="ln"><i>$</i> musictoolkit --help</span>
+                  <span class="ln">usage: musictoolkit [-h] [--version] &lt;command&gt; ...</span>
+                  <span class="ln"></span>
+                  <span class="ln">The musictoolkit command: one subcommand per tool.</span>
+                  <span class="ln"></span>
+                  <span class="ln">positional arguments:</span>
+                  <span class="ln">  &lt;command&gt;</span>
+                  <span class="ln">    <b>add-corrections</b>    Add bars written by hand to a corrections file, from compact lines on standard input</span>
+                  <span class="ln">    <b>analyze-profile</b>    Measure a track&#x27;s average profile: tempo, swing, onsets per band, balance, dynamics, stereo</span>
+                  <span class="ln">    <b>analyze-stems</b>      Measure a band&#x27;s structure bar by bar from its stems: comping, drum spells, ride and piano patterns</span>
+                  <span class="ln">    <b>analyze-timeline</b>   Follow a track bar by bar: variety, timing, swing, accents, dynamics, fills and crashes per chorus</span>
+                  <span class="ln">    <b>attacks</b>            Find the attacks in a piano stem and the pitches struck at each</span>
+                  <span class="ln">    <b>balance</b>            Calibrate a transcription&#x27;s hands against the record from a rendered take, note by note</span>
+                  <span class="ln">    <b>basic-pitch-notes</b>  Transcribe a stem&#x27;s notes with Spotify&#x27;s basic-pitch model</span>
+                  <span class="ln">    <b>bass-line</b>          Make the record&#x27;s bass one line from the model&#x27;s notes and the stem&#x27;s pitch, with bars by hand</span>
+                  <span class="ln">    <b>bass-pitch</b>         Track a bass stem&#x27;s pitch frame by frame (pYIN) and its onsets</span>
+                  <span class="ln">    <b>beats</b>              Beat grid for a solo from the drum and bass stems, its downbeat fitted to the chart&#x27;s roots</span>
+                  <span class="ln">    <b>build-transcription</b></span>
+                  <span class="ln">                       Build a transcription&#x27;s lead sheet and performance from its evidence and transcription.json</span>
+                  <span class="ln">    <b>chord-tones</b>        Add a pianist&#x27;s right-hand octaves and voicings under the line to a lead sheet</span>
+                  <span class="ln">    <b>compare-musicxml</b>   Two transcriptions side by side, bar by bar, with how many onsets agree</span>
+                  <span class="ln">    <b>coverage</b>           How well a lead sheet covers the piano stem&#x27;s attacks</span>
+                  <span class="ln">    <b>downbeat</b>           Score a solo grid&#x27;s beat 1 against the bass roots (and the record&#x27;s chord tones) at shifts of -1, 0, +1</span>
+                  <span class="ln">    <b>drum-hits</b>          Turn a drum stem into hits of a kit: onsets classified by spectrum and decay, plus brush sweeps</span>
+                  <span class="ln">    <b>ending-grid</b>        Slow a section&#x27;s grid into its last chord: tracked beats while they hold, then geometric beats to each anchor</span>
+                  <span class="ln">    <b>head-beats</b>         Beat grids for the in-head and out-head around a solo, from the record&#x27;s tracked beat</span>
+                </div>
+              </div>
+            </div>
+            <div class="rec-foot">
+              <div class="spec">
+                <div><span class="k">Dates</span><span class="v">Nov 2026 – Present</span></div>
+                <div><span class="k">Stack</span><span class="v">Python · PyTorch · Demucs · librosa</span></div>
+              </div>
+              <div class="acts">
+                <a class="btn" href="https://github.com/zayndamji/music-toolkit" target="_blank" rel="noopener">
+                  <svg width="13" height="13" aria-hidden="true">
+                    <use href="#i-github" />
+                  </svg> source</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rec" id="strata">
           <div class="rec-grid">
             <div class="rec-head">
               <div class="path m">~/ <a href="https://strataplanner.app" target="_blank"
@@ -132,7 +227,7 @@
               <a class="vp" href="https://strataplanner.app" target="_blank" rel="noopener">
                 <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>https://strataplanner.app</em>
                 </div>
-                <img width="1600" height="600" loading="eager" fetchpriority="high" decoding="async"
+                <img class="wide" width="1600" height="600" loading="lazy" decoding="async"
                   src="screenshots/strata.webp"
                   alt="Strata's course browser listing Stanford courses with requirement tags, terms and unit counts">
               </a>
@@ -150,7 +245,7 @@
                 <div><span class="k">Backend</span><span class="v">Node.js · Express.js · Cheerio · Cloudflare</span></div>
               </div>
               <div class="acts">
-                <a class="btn primary" href="https://strataplanner.app" target="_blank" rel="noopener">open strata
+                <a class="btn" href="https://strataplanner.app" target="_blank" rel="noopener">open strata
                   <svg width="13" height="13" aria-hidden="true">
                     <use href="#i-out" />
                   </svg></a>
@@ -212,8 +307,8 @@
         </div>
       </section>
 
-      <section class="sec" id="s-projects" aria-labelledby="sec-projects">
-        <h2 id="sec-projects">Projects</h2>
+      <section class="sec" id="s-education" aria-labelledby="sec-education">
+        <h2 id="sec-education">Education</h2>
 
         <article class="rec" id="quizlet">
           <div class="rec-grid">
@@ -277,8 +372,8 @@
         </article>
       </section>
 
-      <section class="sec" id="s-tools" aria-labelledby="sec-tools">
-        <h2 id="sec-tools">Tools</h2>
+      <section class="sec" id="s-utilities" aria-labelledby="sec-utilities">
+        <h2 id="sec-utilities">Utilities</h2>
 
         <article class="rec" id="notes">
           <div class="rec-grid">

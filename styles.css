@@ -489,6 +489,7 @@ main:focus {
 
 .rec-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   column-gap: clamp(1.5rem, 3.5vw, 2.75rem);
 }
 
@@ -732,8 +733,40 @@ a.vp:hover .vp-bar em {
   transition: scale 0.7s var(--ease);
 }
 
-.rec.featured .vp img {
+.vp img.wide {
   aspect-ratio: 16 / 6;
+}
+
+/* Terminal output in place of a screenshot, the same shape as one. It fades out at the bottom. */
+
+.term {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 0.85rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+
+.term .ln {
+  display: block;
+  min-height: 1.55em;
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+}
+
+.term i {
+  font-style: normal;
+  color: var(--sig);
+}
+
+.term b {
+  font-weight: 500;
+  color: var(--ink-2);
 }
 
 @media (min-width: 860px) {
