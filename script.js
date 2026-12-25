@@ -3,28 +3,28 @@ const reduceMotion = stillShot || window.matchMedia('(prefers-reduced-motion: re
 
 if (stillShot) document.documentElement.classList.add('still');
 
-function typeStatus(text) {
-  const target = document.getElementById('now');
-  if (!target || !text) return;
+function typeStatus() {
+  const typed = document.getElementById('now');
+  const rest = document.getElementById('rest');
+  if (!typed || !rest) return;
 
-  if (reduceMotion) {
-    target.textContent = text;
-    return;
-  }
-
-  let length = 0;
+  const text = rest.textContent;
+  let length = reduceMotion ? text.length : 0;
 
   (function next() {
-    target.textContent = text.slice(0, ++length);
-    if (length < text.length) setTimeout(next, 62);
+    typed.textContent = text.slice(0, length);
+    rest.textContent = text.slice(length);
+    if (length++ < text.length) setTimeout(next, 62);
   })();
 }
 
-function highlightRailOnScroll() {
+function highlightOnScroll() {
   const links = [...document.querySelectorAll('.idx a[href^="#"]')];
   const linkFor = new Map(links.map(link => [link.hash.slice(1), link]));
   const records = [...document.querySelectorAll('.rec[id]')];
   const rail = document.querySelector('.rail');
+  const bar = document.querySelector('.cats');
+  const categories = bar ? [...bar.querySelectorAll('a')] : [];
   if (!records.length) return;
 
   let marked;
@@ -33,7 +33,8 @@ function highlightRailOnScroll() {
   function mark() {
     queued = false;
 
-    const line = window.innerHeight * 0.4;
+    // Capped so a project jumped to on a tall screen isn't passed over for the one below it.
+    const line = Math.min(window.innerHeight * 0.4, 240);
     const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     let current = records[0];
 
@@ -55,18 +56,27 @@ function highlightRailOnScroll() {
 
     const activeLinks = new Set(row.map(record => linkFor.get(record.id)));
 
-    for (const link of links) {
-      const active = activeLinks.has(link);
-      link.classList.toggle('active', active);
-      if (active) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+    for (const link of links) setActive(link, activeLinks.has(link));
+
+    const section = '#' + current.closest('.sec').id;
+
+    for (const link of categories) {
+      const active = link.hash === section;
+      setActive(link, active);
+      if (active) bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2 });
     }
 
     revealInRail([...activeLinks].filter(Boolean), atEnd, current === records[0]);
   }
 
+  function setActive(link, active) {
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+
   // When the rail is shorter than its contents, scroll it so the marked links stay in view.
-  // The rail's ends follow the page's: the name shows at the top, the social links at the bottom.
+  // The rail's ends follow the page's: the name shows at the top, the last project at the bottom.
   function revealInRail(marks, atEnd, atStart) {
     if (!rail || rail.scrollHeight <= rail.clientHeight) return;
 
@@ -104,33 +114,5 @@ function highlightRailOnScroll() {
   addEventListener('resize', schedule, { passive: true });
 }
 
-function backToTop() {
-  const button = document.querySelector('.totop');
-  const hero = document.querySelector('.ident');
-  const footer = document.querySelector('footer');
-  if (!button || !hero) return;
-
-  let pastHero = false;
-  let nearEnd = false;
-
-  function update() {
-    button.classList.toggle('show', pastHero && !nearEnd);
-  }
-
-  new IntersectionObserver(([entry]) => {
-    pastHero = !entry.isIntersecting;
-    update();
-  }).observe(hero);
-
-  if (footer) {
-    new IntersectionObserver(([entry]) => {
-      nearEnd = entry.isIntersecting;
-      update();
-    }, { rootMargin: '0px 0px 24px 0px' }).observe(footer);
-  }
-}
-
-const fallback = document.querySelector('.typed noscript');
-typeStatus(fallback ? fallback.textContent.trim() : '');
-highlightRailOnScroll();
-backToTop();
+typeStatus();
+highlightOnScroll();

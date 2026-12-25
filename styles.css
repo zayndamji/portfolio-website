@@ -288,8 +288,14 @@ main:focus {
   color: var(--ink-3);
 }
 
+.blurb {
+  margin-top: 0.85rem;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
 .typed {
-  margin-top: 0.55rem;
+  margin-top: 0.7rem;
   min-height: 1.5em;
   font-family: var(--mono);
   font-size: 0.9rem;
@@ -298,16 +304,21 @@ main:focus {
   color: var(--ink-3);
 }
 
-.typed #now {
+#now,
+#rest {
   color: var(--sig);
 }
 
+/* The untyped remainder holds its space, so the page doesn't move as the line fills in. */
+#rest {
+  visibility: hidden;
+}
+
 .caret {
-  display: inline-block;
+  position: absolute;
   width: 0.58em;
   height: 1.05em;
-  margin-left: 0.12em;
-  vertical-align: -0.16em;
+  margin: 0.2em 0 0 0.12em;
   background: var(--sig);
   animation: blink 1.05s steps(1, end) infinite;
 }
@@ -331,13 +342,13 @@ main:focus {
 }
 
 .idx {
-  margin-top: 1.6rem;
-  padding-top: 1.6rem;
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
   border-top: 1px solid var(--rule-hi);
 }
 
 .idx .grp {
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.4rem;
   font-family: var(--mono);
   font-size: var(--meta);
   line-height: 1.5;
@@ -347,7 +358,7 @@ main:focus {
 }
 
 .idx ul {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.1rem;
   padding-left: 0.8rem;
   border-left: 1px solid var(--rule);
 }
@@ -364,7 +375,7 @@ main:focus {
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
-  padding: 0.28rem 0;
+  padding: 0.2rem 0;
   font-size: 0.85rem;
   color: var(--ink-2);
   text-decoration: none;
@@ -402,9 +413,7 @@ main:focus {
 .rail .out {
   display: flex;
   gap: 0.3rem;
-  margin-top: 1.5rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--rule);
+  margin: 0.7rem 0 0 -8px;
 }
 
 .rail .out a {
@@ -428,12 +437,36 @@ main:focus {
 @media (max-width: 1039.98px) {
   .rail {
     padding-block: clamp(1.5rem, 5vw, 2.25rem) clamp(1.1rem, 3vw, 1.5rem);
-    border-bottom: 1px solid var(--rule-hi);
   }
 
-  .idx,
-  .rail .out {
+  /* A grid item can't stick past its own row, so the page stacks as plain blocks here. */
+  .shell {
+    display: block;
+  }
+
+  html {
+    scroll-padding-top: 45px;
+  }
+
+  .idx {
     display: none;
+  }
+
+  .ident {
+    position: relative;
+  }
+
+  .rail .out {
+    position: absolute;
+    top: -4px;
+    right: -10px;
+    gap: 0;
+    margin: 0;
+  }
+
+  .rail .out a {
+    width: 44px;
+    height: 44px;
   }
 
   .ident h1 {
@@ -452,6 +485,56 @@ main:focus {
 }
 
 
+/* Category bar, in place of the rail's index on narrow screens */
+
+.cats {
+  display: none;
+}
+
+@media (max-width: 1039.98px) {
+  .cats {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    gap: clamp(0.8rem, 3.5vw, 1.75rem);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    background: var(--bg);
+    border-block: 1px solid var(--rule-hi);
+    scrollbar-width: none;
+  }
+
+  .cats::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cats a {
+    flex: none;
+    font-family: var(--mono);
+    font-size: var(--meta);
+    line-height: 44px;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.25s var(--ease);
+  }
+
+  .cats a:hover,
+  .cats a.active {
+    color: var(--ink);
+  }
+
+  .cats a.active {
+    box-shadow: inset 0 -2px var(--sig);
+  }
+
+  .cats a:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+
 /* Projects */
 
 .sec {
@@ -466,10 +549,11 @@ main:focus {
 .sec>h2 {
   margin-bottom: clamp(1rem, 2vw, 1.6rem);
   font-family: var(--mono);
-  font-size: var(--meta);
+  font-size: 1.05rem;
+  line-height: 1.5;
   letter-spacing: var(--label-track);
   text-transform: uppercase;
-  color: var(--ink-2);
+  color: var(--ink);
 }
 
 .rec {
@@ -497,7 +581,7 @@ main:focus {
   margin-top: 1.5rem;
 }
 
-/* Two image-less records side by side on wide screens */
+/* Two smaller records side by side on wide screens */
 
 .sec>h2+.rec-pair>.rec:first-child {
   padding-top: 0;
@@ -560,6 +644,62 @@ main:focus {
   .rec-pair .rec-foot {
     align-self: end;
   }
+
+  .rec-pair .rec h3 {
+    font-size: 1.5rem;
+  }
+
+  /* With screenshots, the image leads, and both records share rows so their parts line up. */
+  .shots {
+    grid-template-rows: auto auto auto;
+  }
+
+  .shots>.rec,
+  .shots .rec-grid {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+
+  .shots .rec-media {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .shots .rec-head {
+    grid-row: 2;
+  }
+
+  .shots .rec-foot {
+    grid-row: 3;
+    align-self: start;
+  }
+
+  /* Featured records put the text in two columns above a full-width image. */
+  .feat .rec-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .feat .rec-foot {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .feat .spec {
+    margin-top: 0;
+  }
+
+  .feat .rec-media {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 1.75rem;
+  }
+
+  .feat .term {
+    aspect-ratio: 5 / 2;
+    font-size: var(--meta);
+  }
 }
 
 
@@ -568,24 +708,6 @@ main:focus {
   font-family: var(--mono);
   font-size: var(--meta);
   color: var(--ink-3);
-}
-
-.path a {
-  position: relative;
-  color: var(--sig);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.25s var(--ease);
-}
-
-.path a::after {
-  content: "";
-  position: absolute;
-  inset: -5px -2px;
-}
-
-.path a:hover {
-  border-bottom-color: var(--sig);
 }
 
 .rec h3 {
@@ -613,12 +735,12 @@ main:focus {
   display: grid;
   grid-template-columns: 5.5rem minmax(0, 1fr);
   gap: 1rem;
+  align-items: baseline;
   padding: 0.6rem 0;
   border-bottom: 1px solid var(--rule);
 }
 
 .spec .k {
-  padding-top: 0.12rem;
   letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--ink-3);
@@ -738,7 +860,7 @@ a.vp:hover .vp-bar em {
 }
 
 .vp img.wide {
-  aspect-ratio: 16 / 6;
+  aspect-ratio: 2 / 1;
 }
 
 /* Terminal output in place of a screenshot, the same shape as one. It fades out at the bottom. */
@@ -817,8 +939,7 @@ a.vp:hover .vp-bar em {
   border-color: var(--ink-3);
 }
 
-.btn:active,
-.totop:active {
+.btn:active {
   translate: 0 1px;
 }
 
@@ -915,48 +1036,6 @@ footer .out a:hover {
 }
 
 
-/* Back to top */
-
-.totop {
-  display: none;
-  position: fixed;
-  right: var(--gutter);
-  bottom: var(--gutter);
-  z-index: 3;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0 1rem;
-  font-family: var(--mono);
-  font-size: var(--meta);
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: none;
-  background: var(--surface-2);
-  border: 1px solid var(--rule-btn);
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.28s var(--ease),
-    visibility 0.28s var(--ease);
-}
-
-.totop.show {
-  opacity: 1;
-  visibility: visible;
-}
-
-.totop svg {
-  opacity: 0.65;
-}
-
-@media (max-width: 1039.98px) {
-  .totop {
-    display: inline-flex;
-  }
-}
-
-
 /* Page not found */
 
 .missing {
@@ -1004,8 +1083,7 @@ footer .out a:hover {
   }
 
   .btn:hover svg,
-  .btn:active,
-  .totop:active {
+  .btn:active {
     translate: none;
   }
 }

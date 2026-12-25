@@ -34,6 +34,12 @@
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="screenshots/jazzstand.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
+  <noscript>
+    <style>
+      #rest { visibility: visible; }
+      .caret { display: none; }
+    </style>
+  </noscript>
 </head>
 
 <body>
@@ -66,8 +72,19 @@
       <header class="ident">
         <h1>Zayn Damji</h1>
         <p class="cred">Stanford '30 <span>/</span> B.S. CS + EE</p>
-        <p class="typed">Currently <span id="now"></span><noscript>building tools for musicians</noscript><span class="caret"
-            aria-hidden="true"></span></p>
+        <p class="blurb">I build web apps, music tools, and software for robotics.</p>
+        <p class="typed">Currently <span id="now"></span><span class="caret" aria-hidden="true"></span><span
+            id="rest">building tools for musicians</span></p>
+        <div class="out">
+          <a href="https://github.com/zayndamji" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="18" height="18" aria-hidden="true">
+              <use href="#i-github" />
+            </svg></a>
+          <a href="https://www.linkedin.com/in/zayndamji" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="18" height="18" aria-hidden="true">
+              <use href="#i-linkedin" />
+            </svg></a>
+        </div>
       </header>
 
       <nav class="idx" aria-label="Projects">
@@ -85,8 +102,8 @@
           <li><a href="#highstakes"><i>06</i> VEX High Stakes</a></li>
         </ul>
 
-        <div class="grp" id="rail-education">Education</div>
-        <ul aria-labelledby="rail-education">
+        <div class="grp" id="rail-learning">Learning</div>
+        <ul aria-labelledby="rail-learning">
           <li><a href="#quizlet"><i>07</i> Improved Quizlet</a></li>
           <li><a href="#boost"><i>08</i> Boost Robotics</a></li>
         </ul>
@@ -103,31 +120,26 @@
           <li><a href="#clicker"><i>12</i> Candy Clicker</a></li>
         </ul>
       </nav>
-
-      <div class="out">
-        <a href="https://github.com/zayndamji" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg width="18" height="18" aria-hidden="true">
-            <use href="#i-github" />
-          </svg></a>
-        <a href="https://www.linkedin.com/in/zayndamji" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg width="18" height="18" aria-hidden="true">
-            <use href="#i-linkedin" />
-          </svg></a>
-      </div>
-
     </div>
+
+    <nav class="cats" aria-label="Categories">
+      <a href="#s-featured">Featured</a>
+      <a href="#s-robotics">Robotics</a>
+      <a href="#s-learning">Learning</a>
+      <a href="#s-utilities">Utilities</a>
+      <a href="#s-games">Games</a>
+    </nav>
 
     <main id="main" tabindex="-1">
 
 
-      <section class="sec" id="s-featured" aria-labelledby="sec-featured">
+      <section class="sec feat" id="s-featured" aria-labelledby="sec-featured">
         <h2 id="sec-featured">Featured</h2>
 
         <article class="rec" id="jazzstand">
           <div class="rec-grid">
             <div class="rec-head">
-              <div class="path m">~/ <a href="https://jazzstand.vercel.app/" target="_blank"
-                  rel="noopener">jazzstand.vercel.app</a></div>
+              <div class="path m">~/ jazzstand.vercel.app</div>
               <h3>Jazz Stand</h3>
               <p>Practice jazz tunes in the browser with a computer-generated band on bass, piano, and drums. Change the
                 tempo, style, and mix as you play, or play along with transcribed solos.</p>
@@ -220,8 +232,7 @@
         <article class="rec" id="strata">
           <div class="rec-grid">
             <div class="rec-head">
-              <div class="path m">~/ <a href="https://strataplanner.app" target="_blank"
-                  rel="noopener">strataplanner.app</a></div>
+              <div class="path m">~/ strataplanner.app</div>
               <h3>Strata</h3>
               <p>A course planner for Stanford students. Browse the full catalog, try on a major, and lay out all four
                 years in one place. Plans sync across every device.</p>
@@ -230,7 +241,7 @@
               <a class="vp" href="https://strataplanner.app" target="_blank" rel="noopener">
                 <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>https://strataplanner.app</em>
                 </div>
-                <img class="wide" width="1600" height="600" loading="lazy" decoding="async"
+                <img class="wide" width="1200" height="600" loading="lazy" decoding="async"
                   src="screenshots/strata.webp"
                   alt="Strata's course browser listing Stanford courses with requirement tags, terms and unit counts">
               </a>
@@ -248,7 +259,7 @@
                 <div><span class="k">Backend</span><span class="v">Node.js · Express.js · Cheerio · Cloudflare</span></div>
               </div>
               <div class="acts">
-                <a class="btn" href="https://strataplanner.app" target="_blank" rel="noopener">open strata
+                <a class="btn primary" href="https://strataplanner.app" target="_blank" rel="noopener">open app
                   <svg width="13" height="13" aria-hidden="true">
                     <use href="#i-out" />
                   </svg></a>
@@ -264,7 +275,7 @@
         <article class="rec" id="harp">
           <div class="rec-grid">
             <div class="rec-head">
-              <div class="path m">~/ <a href="https://harplab.io/" target="_blank" rel="noopener">harplab.io</a></div>
+              <div class="path m">~/ harplab.io</div>
               <h3>HARP Social Interaction</h3>
               <p>Code that teaches a Unitree G1 humanoid robot to find people, walk up to them, and talk with them. It
                 combines path-planning algorithms with machine learning models. Built with my team at the Stanford
@@ -347,14 +358,13 @@
         </div>
       </section>
 
-      <section class="sec" id="s-education" aria-labelledby="sec-education">
-        <h2 id="sec-education">Education</h2>
+      <section class="sec" id="s-learning" aria-labelledby="sec-learning">
+        <h2 id="sec-learning">Learning</h2>
 
         <article class="rec" id="quizlet">
           <div class="rec-grid">
             <div class="rec-head">
-              <div class="path m">~/ <a href="https://quiz.zayndamji.dev/" target="_blank"
-                  rel="noopener">quiz.zayndamji.dev</a></div>
+              <div class="path m">~/ quiz.zayndamji.dev</div>
               <h3>Improved Quizlet</h3>
               <p>A quizzing site that does the one thing a quizzing site should. A compile script folds the whole app
                 into a single file, so serving it costs almost nothing.</p>
@@ -363,8 +373,8 @@
               <a class="vp" href="https://quiz.zayndamji.dev/" target="_blank" rel="noopener">
                 <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>https://quiz.zayndamji.dev</em>
                 </div>
-                <img width="1600" height="900" loading="lazy" decoding="async" src="screenshots/improvedquizlet.webp"
-                  alt="Improved Quizlet matching Spanish and English phrase pairs in a study grid">
+                <img width="1024" height="576" loading="lazy" decoding="async" src="screenshots/improvedquizlet.webp"
+                  alt="Improved Quizlet's study table, with English phrases beside empty answer boxes">
               </a>
             </div>
             <div class="rec-foot">
@@ -405,6 +415,7 @@
             <div class="rec-foot">
               <div class="spec">
                 <div><span class="k">Dates</span><span class="v">Jun 2023 – Dec 2025</span></div>
+                <div><span class="k">Status</span><span class="v">Archived</span></div>
                 <div><span class="k">Stack</span><span class="v">Node.js · Pug · Express.js</span></div>
               </div>
             </div>
@@ -415,147 +426,148 @@
       <section class="sec" id="s-utilities" aria-labelledby="sec-utilities">
         <h2 id="sec-utilities">Utilities</h2>
 
-        <article class="rec" id="notes">
-          <div class="rec-grid">
-            <div class="rec-head">
-              <div class="path m">~/ <a href="https://notes.zayndamji.dev/" target="_blank"
-                  rel="noopener">notes.zayndamji.dev</a></div>
-              <h3>iNotes</h3>
-              <p>A notes app that keeps everything in your own browser, and saves as you type.</p>
-            </div>
-            <div class="rec-media">
-              <a class="vp" href="https://notes.zayndamji.dev/" target="_blank" rel="noopener">
-                <div class="vp-bar"><span
-                    class="lights"><i></i><i></i><i></i></span><em>https://notes.zayndamji.dev</em>
+        <div class="rec-pair shots">
+          <article class="rec" id="notes">
+            <div class="rec-grid">
+              <div class="rec-head">
+                <div class="path m">~/ notes.zayndamji.dev</div>
+                <h3>iNotes</h3>
+                <p>A notes app that keeps everything in your own browser, and saves as you type.</p>
+              </div>
+              <div class="rec-media">
+                <a class="vp" href="https://notes.zayndamji.dev/" target="_blank" rel="noopener">
+                  <div class="vp-bar"><span
+                      class="lights"><i></i><i></i><i></i></span><em>https://notes.zayndamji.dev</em>
+                  </div>
+                  <img width="1600" height="900" loading="lazy" decoding="async" src="screenshots/notes.webp"
+                    alt="The iNotes editor with a demo note explaining bold and italic keyboard shortcuts">
+                </a>
+              </div>
+              <div class="rec-foot">
+                <div class="spec">
+                  <div><span class="k">Dates</span><span class="v">Nov 2024</span></div>
+                  <div><span class="k">Stack</span><span class="v">HTML · CSS · JavaScript</span></div>
                 </div>
-                <img width="1600" height="900" loading="lazy" decoding="async" src="screenshots/notes.webp"
-                  alt="The iNotes editor with a demo note explaining bold and italic keyboard shortcuts">
-              </a>
-            </div>
-            <div class="rec-foot">
-              <div class="spec">
-                <div><span class="k">Dates</span><span class="v">Nov 2024</span></div>
-                <div><span class="k">Stack</span><span class="v">HTML · CSS · JavaScript</span></div>
-              </div>
-              <div class="acts">
-                <a class="btn" href="https://notes.zayndamji.dev/" target="_blank" rel="noopener">open app
-                  <svg width="13" height="13" aria-hidden="true">
-                    <use href="#i-out" />
-                  </svg></a>
-                <a class="btn" href="https://github.com/zayndamji/iNotes" target="_blank" rel="noopener">
-                  <svg width="13" height="13" aria-hidden="true">
-                    <use href="#i-github" />
-                  </svg> source</a>
+                <div class="acts">
+                  <a class="btn" href="https://notes.zayndamji.dev/" target="_blank" rel="noopener">open app
+                    <svg width="13" height="13" aria-hidden="true">
+                      <use href="#i-out" />
+                    </svg></a>
+                  <a class="btn" href="https://github.com/zayndamji/iNotes" target="_blank" rel="noopener">
+                    <svg width="13" height="13" aria-hidden="true">
+                      <use href="#i-github" />
+                    </svg> source</a>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="rec" id="ytdl">
-          <div class="rec-grid">
-            <div class="rec-head">
-              <div class="path m">~/ youtube-downloader</div>
-              <h3>YouTube Downloader</h3>
-              <p>Downloads YouTube video as MP4, WEBM or MP3 with the format and bitrate you pick. The backend keeps a
-                temporary cache of video and audio.</p>
-            </div>
-            <div class="rec-media">
-              <a class="vp" href="https://github.com/zayndamji/youtube-downloader" target="_blank" rel="noopener">
-                <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>https://github.com/zayndamji/youtube-downloader</em></div>
-                <img width="960" height="540" loading="lazy" decoding="async" src="screenshots/ytdl.webp"
-                  alt="The YouTube Downloader interface with format, video and audio quality selectors">
-              </a>
-            </div>
-            <div class="rec-foot">
-              <div class="spec">
-                <div><span class="k">Dates</span><span class="v">Nov 2024</span></div>
-                <div><span class="k">Stack</span><span class="v">Node.js · FFmpeg</span></div>
-                <div><span class="k">Runs on</span><span class="v">Raspberry Pi 5</span></div>
+          <article class="rec" id="ytdl">
+            <div class="rec-grid">
+              <div class="rec-head">
+                <div class="path m">~/ youtube-downloader</div>
+                <h3>YouTube Downloader</h3>
+                <p>Downloads YouTube video as MP4, WEBM or MP3 with the format and bitrate you pick. The backend keeps a
+                  temporary cache of video and audio.</p>
               </div>
-              <div class="acts">
-                <a class="btn" href="https://github.com/zayndamji/youtube-downloader" target="_blank"
-                  rel="noopener"><svg width="13" height="13" aria-hidden="true">
-                    <use href="#i-github" />
-                  </svg> source</a>
+              <div class="rec-media">
+                <a class="vp" href="https://github.com/zayndamji/youtube-downloader" target="_blank" rel="noopener">
+                  <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>https://github.com/zayndamji/youtube-downloader</em></div>
+                  <img width="960" height="540" loading="lazy" decoding="async" src="screenshots/ytdl.webp"
+                    alt="The YouTube Downloader interface with format, video and audio quality selectors">
+                </a>
+              </div>
+              <div class="rec-foot">
+                <div class="spec">
+                  <div><span class="k">Dates</span><span class="v">Nov 2024</span></div>
+                  <div><span class="k">Stack</span><span class="v">Node.js · FFmpeg</span></div>
+                  <div><span class="k">Runs on</span><span class="v">Raspberry Pi 5</span></div>
+                </div>
+                <div class="acts">
+                  <a class="btn" href="https://github.com/zayndamji/youtube-downloader" target="_blank"
+                    rel="noopener"><svg width="13" height="13" aria-hidden="true">
+                      <use href="#i-github" />
+                    </svg> source</a>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </section>
 
       <section class="sec" id="s-games" aria-labelledby="sec-games">
         <h2 id="sec-games">Games</h2>
 
-        <article class="rec" id="flip">
-          <div class="rec-grid">
-            <div class="rec-head">
-              <div class="path m">~/ <a href="https://flip.zayndamji.dev/" target="_blank"
-                  rel="noopener">flip.zayndamji.dev</a></div>
-              <h3>Memory Flip</h3>
-              <p>A card-matching game that tests recall, with board sizes and light and dark themes you can switch
-                between mid-game.</p>
-            </div>
-            <div class="rec-media">
-              <a class="vp" href="https://flip.zayndamji.dev/" target="_blank" rel="noopener">
-                <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>https://flip.zayndamji.dev</em>
+        <div class="rec-pair shots">
+          <article class="rec" id="flip">
+            <div class="rec-grid">
+              <div class="rec-head">
+                <div class="path m">~/ flip.zayndamji.dev</div>
+                <h3>Memory Flip</h3>
+                <p>A card-matching game that tests recall, with board sizes and light and dark themes you can switch
+                  between mid-game.</p>
+              </div>
+              <div class="rec-media">
+                <a class="vp" href="https://flip.zayndamji.dev/" target="_blank" rel="noopener">
+                  <div class="vp-bar"><span class="lights"><i></i><i></i><i></i></span><em>https://flip.zayndamji.dev</em>
+                  </div>
+                  <img width="1600" height="900" loading="lazy" decoding="async" src="screenshots/flip.webp"
+                    alt="Memory Flip's four-by-four board with two cards turned face up">
+                </a>
+              </div>
+              <div class="rec-foot">
+                <div class="spec">
+                  <div><span class="k">Dates</span><span class="v">Nov 2024</span></div>
+                  <div><span class="k">Stack</span><span class="v">HTML · CSS · JavaScript</span></div>
                 </div>
-                <img width="1600" height="900" loading="lazy" decoding="async" src="screenshots/flip.webp"
-                  alt="Memory Flip's four-by-four board with two cards turned face up">
-              </a>
-            </div>
-            <div class="rec-foot">
-              <div class="spec">
-                <div><span class="k">Dates</span><span class="v">Nov 2024</span></div>
-                <div><span class="k">Stack</span><span class="v">HTML · CSS · JavaScript</span></div>
-              </div>
-              <div class="acts">
-                <a class="btn" href="https://flip.zayndamji.dev/" target="_blank" rel="noopener">play
-                  <svg width="13" height="13" aria-hidden="true">
-                    <use href="#i-out" />
-                  </svg></a>
-                <a class="btn" href="https://github.com/zayndamji/memory-flip" target="_blank" rel="noopener">
-                  <svg width="13" height="13" aria-hidden="true">
-                    <use href="#i-github" />
-                  </svg> source</a>
+                <div class="acts">
+                  <a class="btn" href="https://flip.zayndamji.dev/" target="_blank" rel="noopener">play
+                    <svg width="13" height="13" aria-hidden="true">
+                      <use href="#i-out" />
+                    </svg></a>
+                  <a class="btn" href="https://github.com/zayndamji/memory-flip" target="_blank" rel="noopener">
+                    <svg width="13" height="13" aria-hidden="true">
+                      <use href="#i-github" />
+                    </svg> source</a>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="rec" id="clicker">
-          <div class="rec-grid">
-            <div class="rec-head">
-              <div class="path m">~/ <a href="https://clicker.zayndamji.dev/" target="_blank"
-                  rel="noopener">clicker.zayndamji.dev</a></div>
-              <h3>Candy Clicker</h3>
-              <p>Click candy, earn points, buy upgrades, earn more candy.</p>
-            </div>
-            <div class="rec-media">
-              <a class="vp" href="https://clicker.zayndamji.dev/" target="_blank" rel="noopener">
-                <div class="vp-bar"><span
-                    class="lights"><i></i><i></i><i></i></span><em>https://clicker.zayndamji.dev</em></div>
-                <img width="1600" height="900" loading="lazy" decoding="async" src="screenshots/clicker.webp"
-                  alt="Candy Clicker's candy count, peppermint and row of upgrade cards over a Halloween scene">
-              </a>
-            </div>
-            <div class="rec-foot">
-              <div class="spec">
-                <div><span class="k">Dates</span><span class="v">Nov 2024</span></div>
-                <div><span class="k">Stack</span><span class="v">HTML · CSS · JavaScript</span></div>
+          <article class="rec" id="clicker">
+            <div class="rec-grid">
+              <div class="rec-head">
+                <div class="path m">~/ clicker.zayndamji.dev</div>
+                <h3>Candy Clicker</h3>
+                <p>Click candy, earn points, buy upgrades, earn more candy.</p>
               </div>
-              <div class="acts">
-                <a class="btn" href="https://clicker.zayndamji.dev/" target="_blank" rel="noopener">play
-                  <svg width="13" height="13" aria-hidden="true">
-                    <use href="#i-out" />
-                  </svg></a>
-                <a class="btn" href="https://github.com/zayndamji/candy-clicker" target="_blank" rel="noopener">
-                  <svg width="13" height="13" aria-hidden="true">
-                    <use href="#i-github" />
-                  </svg> source</a>
+              <div class="rec-media">
+                <a class="vp" href="https://clicker.zayndamji.dev/" target="_blank" rel="noopener">
+                  <div class="vp-bar"><span
+                      class="lights"><i></i><i></i><i></i></span><em>https://clicker.zayndamji.dev</em></div>
+                  <img width="1600" height="900" loading="lazy" decoding="async" src="screenshots/clicker.webp"
+                    alt="Candy Clicker's candy count, peppermint and row of upgrade cards over a Halloween scene">
+                </a>
+              </div>
+              <div class="rec-foot">
+                <div class="spec">
+                  <div><span class="k">Dates</span><span class="v">Nov 2024</span></div>
+                  <div><span class="k">Stack</span><span class="v">HTML · CSS · JavaScript</span></div>
+                </div>
+                <div class="acts">
+                  <a class="btn" href="https://clicker.zayndamji.dev/" target="_blank" rel="noopener">play
+                    <svg width="13" height="13" aria-hidden="true">
+                      <use href="#i-out" />
+                    </svg></a>
+                  <a class="btn" href="https://github.com/zayndamji/candy-clicker" target="_blank" rel="noopener">
+                    <svg width="13" height="13" aria-hidden="true">
+                      <use href="#i-github" />
+                    </svg> source</a>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </section>
 
     </main>
@@ -563,7 +575,7 @@
     <footer>
       <span>© Zayn Damji</span>
       <div class="foot-end">
-        <a class="foot-top" href="#main">
+        <a class="foot-top" href="#top">
           <svg width="13" height="13" aria-hidden="true">
             <use href="#i-top" />
           </svg> top
@@ -582,12 +594,6 @@
     </footer>
 
   </div>
-
-  <a class="totop" href="#main">
-    <svg width="13" height="13" aria-hidden="true">
-      <use href="#i-top" />
-    </svg> top
-  </a>
 
   <script src="script.js"></script>
 </body>
