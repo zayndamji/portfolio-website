@@ -69,7 +69,16 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --sans: Inter, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --meta: 0.78rem;
+
+  /* Type: Inter throughout, in five sizes and two weights. Mono is only for what sits inside a
+     window frame, where it stands for a real address or terminal. */
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.5rem;
+  --t-2xl: 2rem;
+  --t-mono: 0.8125rem;
+  --semi: 600;
 }
 
 
@@ -90,13 +99,13 @@ html {
 }
 
 body {
+  font-family: var(--sans);
+  font-size: var(--t-md);
+  line-height: 1.5;
   margin: 0;
   overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.62;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -120,6 +129,26 @@ h3 {
   text-wrap: balance;
 }
 
+h1,
+h2,
+h3 {
+  font-weight: var(--semi);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: var(--t-2xl);
+}
+
+h2 {
+  font-size: var(--t-lg);
+}
+
+h3 {
+  font-size: var(--t-xl);
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -127,11 +156,6 @@ img {
 
 a {
   color: inherit;
-}
-
-.m {
-  font-family: var(--mono);
-  font-feature-settings: "tnum";
 }
 
 ::selection {
@@ -163,14 +187,13 @@ a {
 }
 
 .skip {
+  font-size: var(--t-sm);
+  font-weight: var(--semi);
   position: absolute;
   top: 0;
   inset-inline-start: var(--gutter);
   z-index: 2;
   padding: 0.5rem 0.85rem;
-  font-family: var(--mono);
-  font-size: var(--meta);
-  font-weight: 700;
   color: var(--on-sig);
   text-decoration: none;
   background: var(--sig);
@@ -267,18 +290,12 @@ main:focus {
 }
 
 .ident h1 {
-  font-size: 2.4rem;
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.038em;
   color: var(--ink);
 }
 
 .cred {
+  font-size: var(--t-sm);
   margin-top: 0.85rem;
-  font-family: var(--mono);
-  font-size: var(--meta);
-  line-height: 1.5;
   color: var(--ink-2);
 }
 
@@ -289,17 +306,11 @@ main:focus {
 
 .blurb {
   margin-top: 0.85rem;
-  font-size: 0.96rem;
-  line-height: 1.5;
 }
 
 .typed {
   margin-top: 0.7rem;
   min-height: 1.5em;
-  font-family: var(--mono);
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.5;
   color: var(--ink-3);
 }
 
@@ -315,8 +326,8 @@ main:focus {
 
 .caret {
   position: absolute;
-  width: 0.58em;
-  height: 1.05em;
+  width: 2px;
+  height: 1.15em;
   margin: 0.2em 0 0 0.12em;
   background: var(--sig);
   animation: blink 1.05s steps(1, end) infinite;
@@ -355,10 +366,9 @@ main:focus {
 }
 
 .idx .grp {
+  font-size: var(--t-sm);
+  font-weight: var(--semi);
   margin-bottom: 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.5;
   color: var(--ink-3);
 }
 
@@ -377,11 +387,11 @@ main:focus {
 }
 
 .idx li a {
+  font-size: var(--t-sm);
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
   padding: 0.2rem 0;
-  font-size: 0.85rem;
   color: var(--ink-2);
   text-decoration: none;
   transition: color 0.25s var(--ease);
@@ -416,8 +426,7 @@ main:focus {
 }
 
 .mail {
-  font-family: var(--mono);
-  font-size: var(--meta);
+  font-size: var(--t-sm);
   line-height: 34px;
   color: var(--ink-2);
   text-decoration-color: var(--rule-btn);
@@ -485,18 +494,12 @@ main:focus {
     line-height: 44px;
   }
 
-  .ident h1 {
-    font-size: clamp(1.85rem, 7vw, 2.4rem);
-    letter-spacing: -0.035em;
-  }
-
   .cred {
     margin-top: 0.7rem;
   }
 
   .typed {
     margin-top: 0.5rem;
-    font-size: 0.9rem;
   }
 }
 
@@ -527,9 +530,9 @@ main:focus {
   }
 
   .cats a {
-    flex: none;
-    font-size: 0.85rem;
+    font-size: var(--t-sm);
     line-height: 44px;
+    flex: none;
     color: var(--ink-2);
     text-decoration: none;
     transition: color 0.25s var(--ease);
@@ -563,10 +566,6 @@ main:focus {
 
 .sec>h2 {
   margin-bottom: clamp(1rem, 2vw, 1.6rem);
-  font-size: clamp(1.05rem, 2vw, 1.3rem);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
   color: var(--ink-2);
 }
 
@@ -659,10 +658,6 @@ main:focus {
     align-self: end;
   }
 
-  .rec-pair .rec h3 {
-    font-size: 1.5rem;
-  }
-
   /* With screenshots, the image leads, and both records share rows so their parts line up. */
   .shots {
     grid-template-rows: auto auto auto;
@@ -712,29 +707,22 @@ main:focus {
 
   .feat .term {
     aspect-ratio: 5 / 2;
-    font-size: var(--meta);
   }
 }
 
 .rec h3 {
   margin-bottom: 0.7rem;
-  font-size: clamp(1.4rem, 2.8vw, 1.95rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
 }
 
 .rec p {
   max-width: 70ch;
-  font-size: 0.96rem;
   color: var(--ink-2);
 }
 
 .spec {
+  font-size: var(--t-sm);
   margin-top: 1.5rem;
   border-top: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: var(--meta);
 }
 
 .spec div {
@@ -771,18 +759,16 @@ main:focus {
 }
 
 .figs b {
-  font-family: var(--mono);
-  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: var(--t-xl);
+  font-weight: var(--semi);
+  line-height: 1.2;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .figs span {
+  font-size: var(--t-sm);
   margin-top: 0.25rem;
-  font-family: var(--mono);
-  font-size: var(--meta);
-  line-height: 1.35;
   color: var(--ink-3);
 }
 
@@ -813,11 +799,11 @@ a.vp:hover {
 }
 
 .vp-bar em {
+  font-family: var(--mono);
+  font-size: var(--t-mono);
   min-width: 0;
   overflow: hidden;
-  font-family: var(--mono);
   font-style: normal;
-  font-size: var(--meta);
   white-space: nowrap;
   text-overflow: ellipsis;
   color: var(--ink-3);
@@ -868,12 +854,12 @@ a.vp:hover .vp-bar em {
 /* Terminal output in place of a screenshot, the same shape as one. It fades out at the bottom. */
 
 .term {
+  font-family: var(--mono);
+  font-size: var(--t-mono);
+  line-height: 1.5;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   padding: 0.85rem 1rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  line-height: 1.55;
   color: var(--ink-3);
   -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
   mask-image: linear-gradient(to bottom, #000 62%, transparent);
@@ -881,7 +867,7 @@ a.vp:hover .vp-bar em {
 
 .term .ln {
   display: block;
-  min-height: 1.55em;
+  min-height: 1.5em;
   overflow: hidden;
   white-space: pre;
   text-overflow: ellipsis;
@@ -893,7 +879,7 @@ a.vp:hover .vp-bar em {
 }
 
 .term b {
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink-2);
 }
 
@@ -915,14 +901,13 @@ a.vp:hover .vp-bar em {
 }
 
 .btn {
+  font-size: var(--t-sm);
+  font-weight: var(--semi);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   min-height: 44px;
   padding: 0 1rem;
-  font-family: var(--mono);
-  font-size: var(--meta);
-  font-weight: 500;
   color: var(--ink);
   white-space: nowrap;
   text-decoration: none;
@@ -958,7 +943,6 @@ a.vp:hover .vp-bar em {
 }
 
 .btn.primary {
-  font-weight: 700;
   color: var(--on-sig);
   background: var(--sig);
   border-color: var(--sig);
@@ -973,6 +957,7 @@ a.vp:hover .vp-bar em {
 /* Footer */
 
 footer {
+  font-size: var(--t-sm);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -981,8 +966,6 @@ footer {
   margin-top: 1rem;
   padding-block: 2.25rem 3rem;
   border-top: 1px solid var(--rule-hi);
-  font-family: var(--mono);
-  font-size: var(--meta);
   color: var(--ink-3);
 }
 
@@ -1051,9 +1034,6 @@ footer .out a:hover {
 
 .missing h1 {
   margin-bottom: 0.7rem;
-  font-size: 2.4rem;
-  line-height: 1.1;
-  letter-spacing: -0.038em;
 }
 
 .missing p {
