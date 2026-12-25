@@ -1,7 +1,8 @@
 // Renders og-card.html to og.png, the social preview image.
 // Captures at 4x and downsamples to 1800x945, so text stays sharp after the
 // supersample and previews still look crisp on high-density screens.
-// Usage: node build-og.js
+// Usage: node build-og.js (set CHROME to the browser's path outside macOS, where ImageMagick
+// does the downsampling instead of sips)
 
 const { execFileSync } = require('child_process');
 const path = require('path');
@@ -29,7 +30,11 @@ execFileSync(CHROME, [
   `file://${card}`,
 ], { stdio: 'ignore', timeout: 60000 });
 
-execFileSync('sips', ['-Z', '1800', retina, '--out', out], { stdio: 'ignore' });
+if (process.platform === 'darwin') {
+  execFileSync('sips', ['-Z', '1800', retina, '--out', out], { stdio: 'ignore' });
+} else {
+  execFileSync('convert', [retina, '-resize', '1800x', '-strip', out], { stdio: 'ignore' });
+}
 fs.rmSync(tmp, { recursive: true, force: true });
 
 console.log(`Wrote ${out} (${(fs.statSync(out).size / 1024).toFixed(0)} KB)`);
