@@ -957,6 +957,29 @@ footer .out a:hover {
 }
 
 
+/* Page not found */
+
+.missing {
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2rem var(--gutter);
+}
+
+.missing h1 {
+  margin-bottom: 0.7rem;
+  font-size: 2.4rem;
+  line-height: 1.1;
+  letter-spacing: -0.038em;
+}
+
+.missing p:not(.path) {
+  color: var(--ink-2);
+}
+
+
 /* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
