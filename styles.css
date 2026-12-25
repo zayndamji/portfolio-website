@@ -70,7 +70,6 @@
   --sans: Inter, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --meta: 0.78rem;
-  --label-track: 0.1em;
 }
 
 
@@ -328,6 +327,14 @@ main:focus {
   animation: none;
 }
 
+.still * {
+  transition: none !important;
+}
+
+.still .mail {
+  display: none;
+}
+
 @keyframes blink {
 
   0%,
@@ -349,11 +356,9 @@ main:focus {
 
 .idx .grp {
   margin-bottom: 0.4rem;
-  font-family: var(--mono);
-  font-size: var(--meta);
+  font-size: 0.85rem;
+  font-weight: 600;
   line-height: 1.5;
-  letter-spacing: var(--label-track);
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -403,17 +408,31 @@ main:focus {
   background: var(--sig);
 }
 
-.idx li a i {
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.mail {
   font-family: var(--mono);
-  font-style: normal;
   font-size: var(--meta);
-  color: var(--ink-3);
+  line-height: 34px;
+  color: var(--ink-2);
+  text-decoration-color: var(--rule-btn);
+  text-underline-offset: 0.3em;
+  transition: color 0.25s var(--ease);
+}
+
+.mail:hover {
+  color: var(--ink);
 }
 
 .rail .out {
   display: flex;
   gap: 0.3rem;
-  margin: 0.7rem 0 0 -8px;
+  margin-left: -8px;
 }
 
 .rail .out a {
@@ -452,21 +471,18 @@ main:focus {
     display: none;
   }
 
-  .ident {
-    position: relative;
-  }
-
-  .rail .out {
-    position: absolute;
-    top: -4px;
-    right: -10px;
-    gap: 0;
-    margin: 0;
-  }
-
   .rail .out a {
     width: 44px;
     height: 44px;
+  }
+
+  .rail .out {
+    gap: 0;
+    margin-left: -13px;
+  }
+
+  .mail {
+    line-height: 44px;
   }
 
   .ident h1 {
@@ -512,8 +528,7 @@ main:focus {
 
   .cats a {
     flex: none;
-    font-family: var(--mono);
-    font-size: var(--meta);
+    font-size: 0.85rem;
     line-height: 44px;
     color: var(--ink-2);
     text-decoration: none;
@@ -548,12 +563,11 @@ main:focus {
 
 .sec>h2 {
   margin-bottom: clamp(1rem, 2vw, 1.6rem);
-  font-family: var(--mono);
-  font-size: 1.05rem;
-  line-height: 1.5;
-  letter-spacing: var(--label-track);
-  text-transform: uppercase;
-  color: var(--ink);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink-2);
 }
 
 .rec {
@@ -702,14 +716,6 @@ main:focus {
   }
 }
 
-
-.path {
-  margin-bottom: 0.55rem;
-  font-family: var(--mono);
-  font-size: var(--meta);
-  color: var(--ink-3);
-}
-
 .rec h3 {
   margin-bottom: 0.7rem;
   font-size: clamp(1.4rem, 2.8vw, 1.95rem);
@@ -741,8 +747,6 @@ main:focus {
 }
 
 .spec .k {
-  letter-spacing: var(--label-track);
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -779,8 +783,6 @@ main:focus {
   font-family: var(--mono);
   font-size: var(--meta);
   line-height: 1.35;
-  letter-spacing: var(--label-track);
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -1054,7 +1056,7 @@ footer .out a:hover {
   letter-spacing: -0.038em;
 }
 
-.missing p:not(.path) {
+.missing p {
   color: var(--ink-2);
 }
 
