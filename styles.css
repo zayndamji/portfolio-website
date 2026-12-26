@@ -52,8 +52,10 @@
   --rule-hover: #3c4550;
   --rule-btn: #606a75;
 
+  /* Text: ink for titles and names, ink-2 for what you read, ink-3 for labels and captions.
+     Blue is for the main buttons, the current item, and what I'm working on now. */
   --ink: #e8ebee;
-  --ink-2: #8d959f;
+  --ink-2: #a9b1ba;
   --ink-3: #7d8590;
 
   --sig: #87b4ff;
@@ -70,13 +72,12 @@
   --sans: Inter, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Type: Inter throughout, in five sizes and two weights. Mono is only for what sits inside a
+  /* Type: Inter throughout, in four sizes and two weights. Mono is only for what sits inside a
      window frame, where it stands for a real address or terminal. */
   --t-sm: 0.875rem;
   --t-md: 1rem;
   --t-lg: 1.25rem;
-  --t-xl: 1.5rem;
-  --t-2xl: 2rem;
+  --t-xl: 1.75rem;
   --t-mono: 0.8125rem;
   --semi: 600;
 }
@@ -137,16 +138,13 @@ h3 {
   letter-spacing: -0.02em;
 }
 
-h1 {
-  font-size: var(--t-2xl);
-}
-
+h1,
 h2 {
-  font-size: var(--t-lg);
+  font-size: var(--t-xl);
 }
 
 h3 {
-  font-size: var(--t-xl);
+  font-size: var(--t-lg);
 }
 
 img {
@@ -234,6 +232,10 @@ main:focus {
     grid-row: 1;
   }
 
+  main .sec:first-child {
+    padding-top: 2.25rem;
+  }
+
   footer {
     grid-column: 2;
     grid-row: 2;
@@ -295,19 +297,15 @@ main:focus {
 
 .cred {
   font-size: var(--t-sm);
-  margin-top: 0.85rem;
+  margin-top: 0.6rem;
   color: var(--ink-2);
 }
 
-.cred span {
-  padding-inline: 0.35rem;
-  color: var(--ink-3);
-}
-
 .typed {
-  margin-top: 0.7rem;
+  margin-top: 0.15rem;
   min-height: 1.5em;
-  color: var(--ink-3);
+  font-size: var(--t-sm);
+  color: var(--ink-2);
 }
 
 #now,
@@ -365,7 +363,7 @@ main:focus {
   font-size: var(--t-sm);
   font-weight: var(--semi);
   margin-bottom: 0.4rem;
-  color: var(--ink-3);
+  color: var(--ink);
 }
 
 .idx ul {
@@ -418,7 +416,7 @@ main:focus {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-top: 0.7rem;
+  margin-top: 0.6rem;
 }
 
 .mail {
@@ -445,7 +443,7 @@ main:focus {
   place-items: center;
   width: 34px;
   height: 34px;
-  color: var(--ink-3);
+  color: var(--ink-2);
   transition:
     color 0.25s var(--ease),
     background 0.25s var(--ease);
@@ -488,14 +486,6 @@ main:focus {
 
   .mail {
     line-height: 44px;
-  }
-
-  .cred {
-    margin-top: 0.7rem;
-  }
-
-  .typed {
-    margin-top: 0.5rem;
   }
 }
 
@@ -562,7 +552,6 @@ main:focus {
 
 .sec>h2 {
   margin-bottom: clamp(1rem, 2vw, 1.6rem);
-  color: var(--ink-2);
 }
 
 .rec {
@@ -599,6 +588,7 @@ main:focus {
 @media (min-width: 860px) {
   .rec-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr;
     align-items: start;
   }
 
@@ -693,6 +683,11 @@ main:focus {
 
   .feat .spec {
     margin-top: 0;
+    border-top: 0;
+  }
+
+  .feat .spec div:first-child {
+    padding-top: 0.15rem;
   }
 
   .feat .rec-media {
@@ -755,7 +750,7 @@ main:focus {
 }
 
 .figs b {
-  font-size: var(--t-xl);
+  font-size: var(--t-lg);
   font-weight: var(--semi);
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -976,7 +971,7 @@ footer {
   align-items: center;
   gap: 0.4rem;
   padding: 0.35rem 0;
-  color: var(--ink-3);
+  color: var(--ink-2);
   text-decoration: none;
   transition: color 0.25s var(--ease);
 }
@@ -999,7 +994,7 @@ footer .out a {
   place-items: center;
   width: 36px;
   height: 36px;
-  color: var(--ink-3);
+  color: var(--ink-2);
   transition:
     color 0.25s var(--ease),
     background 0.25s var(--ease);
