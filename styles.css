@@ -258,6 +258,9 @@ main:focus {
     /* The rail reaches into the column gap so its scrollbar sits clear of the text and rules,
        while its contents keep the rail's width. */
     margin-right: -1.5rem;
+    /* Room on the left too, so focus outlines aren't cut off by the scroll area. */
+    margin-left: -1rem;
+    padding-left: 1rem;
     scrollbar-width: thin;
     scrollbar-color: transparent transparent;
   }
@@ -444,14 +447,11 @@ main:focus {
   width: 34px;
   height: 34px;
   color: var(--ink-2);
-  transition:
-    color 0.25s var(--ease),
-    background 0.25s var(--ease);
+  transition: color 0.25s var(--ease);
 }
 
 .rail .out a:hover {
   color: var(--ink);
-  background: var(--surface-2);
 }
 
 /* Header band */
@@ -930,6 +930,10 @@ a.vp:hover .vp-bar em {
 
 .btn:hover svg {
   opacity: 1;
+}
+
+/* Only the arrow moves, the way it points. */
+.btn:hover svg:has([href="#i-out"]) {
   translate: 1px -1px;
 }
 
@@ -995,14 +999,11 @@ footer .out a {
   width: 36px;
   height: 36px;
   color: var(--ink-2);
-  transition:
-    color 0.25s var(--ease),
-    background 0.25s var(--ease);
+  transition: color 0.25s var(--ease);
 }
 
 footer .out a:hover {
   color: var(--ink);
-  background: var(--surface-2);
 }
 
 @media (min-width: 1040px) {
@@ -1055,7 +1056,7 @@ footer .out a:hover {
     transition: opacity 0.28s var(--ease);
   }
 
-  .btn:hover svg,
+  .btn:hover svg:has([href="#i-out"]),
   .btn:active {
     translate: none;
   }
