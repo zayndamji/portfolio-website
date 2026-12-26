@@ -66,7 +66,7 @@
   --chrome-amber: #febc2e;
   --chrome-green: #28c840;
 
-  --rail: 256px;
+  --rail: 304px;
   --gutter: clamp(1.1rem, 4vw, 3rem);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --sans: Inter, system-ui, sans-serif;
@@ -299,20 +299,17 @@ main:focus {
 }
 
 .cred {
-  font-size: var(--t-sm);
   margin-top: 0.6rem;
-  color: var(--ink-2);
 }
 
 .typed {
-  margin-top: 0.15rem;
+  margin-top: 0.5rem;
   min-height: 1.5em;
-  font-size: var(--t-sm);
-  color: var(--ink-2);
 }
 
 #now,
 #rest {
+  font-weight: var(--semi);
   color: var(--sig);
 }
 
